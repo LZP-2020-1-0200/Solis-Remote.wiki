@@ -4,6 +4,8 @@
 
 [User interaction flowchart](./Flowchart)
 
+[Event flowchart](./EventFlow)
+
 <details>
 <summary>Classes</summary>
 
