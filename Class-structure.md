@@ -9,7 +9,7 @@ classDiagram
         +getFrame(int id) Frame
         +switchTo(int id) None
     }
-    link SceneSwitcher "https://github.com/LZP-2020-1-0200/Solis-Remote/wiki/sceneSwitcher.py" "Link to file"
+    link SceneSwitcher "https://github.com/LZP-2020-1-0200/Solis-Remote/wiki/SceneSwitcher" "Link to file"
     class Coordinate{
         +float|int x
         +float|int y
@@ -71,6 +71,7 @@ classDiagram
         -_connect() None
         -_disconnect() None
     }
+    link connection_GUI "https://github.com/LZP-2020-1-0200/Solis-Remote/wiki/connection.py" "Link to file"
     class sessionLoader_GUI{
         -_selectSession() None
         -_createSession() None
