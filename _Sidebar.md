@@ -1,6 +1,6 @@
-- [Main page](./Home)
-- [Class structure](./Class-structure)
-- [User interaction flowchart](./Flowchart)
+[Main page](./Home)
+[Class structure](./Class-structure)
+[User interaction flowchart](./Flowchart)
 <details>
 <summary>Classes</summary>
 
