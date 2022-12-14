@@ -9,6 +9,7 @@ classDiagram
         +getFrame(int id) Frame
         +switchTo(int id) None
     }
+    link SceneSwitcher "./sceneSwitcher.py"
     class Coordinate{
         +float|int x
         +float|int y
