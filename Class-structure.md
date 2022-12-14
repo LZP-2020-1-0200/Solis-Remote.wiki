@@ -1,11 +1,13 @@
+# `./classes` folder
+Here you can find classes that are not related to handling the GUI
 ```mermaid
 classDiagram
     class SceneSwitcher{
         -Misc _parent
         -list[Frame] _scenes
         +addScene(Frame) int
-        +getFrame(int) Frame
-        +switchTo(int) None
+        +getFrame(int id) Frame
+        +switchTo(int id) None
     }
     class Coordinate{
         +float|int x
@@ -41,8 +43,8 @@ classDiagram
         STAGE_UNRESPONSIVE
         SOLIS_UNRESPONSIVE
     }
-    mover<..MicroscopeStatus : Used by
-
+    MicroscopeStatus ..>mover: Used by
+    Coordinate..>mover: Used by
     class Logger{
         <<singleton>>
         -logging.Logger _logger 
@@ -55,55 +57,93 @@ classDiagram
         +CustomEvent() None
     }
 ```
+# GUI classes (`./tkinterGUIS`)
+These classes all inherit from `tkinter.Frame` and mainly interact with the regular classes or with each other through `CustomEvent`s
+## `./tkinterGUIS`
 ```mermaid
 classDiagram
-    class Tkinter_Frame
+    class anchors_GUI{
+        -_confirm() None
+        -_setAnchor() None
+    }
+    class connection_GUI{
+        -_connect() None
+        -_disconnect() None
+    }
+    class sessionLoader_GUI{
+        -_selectSession() None
+        -_createSession() None
+    }
+    
+```
+## `./tkinterGUIS/mainMenu`
+```mermaid
+classDiagram
 
     class referenceManager_GUI{
         -_takeReference(int referenceType) None
     }
-    Tkinter_Frame--|>referenceManager_GUI
     class setSwitcher_GUI{
         -_updateButtons() None
         -_setPoints() None
         -_setAnchors() None
     }
-    Tkinter_Frame--|>setSwitcher_GUI
     class sessionManager_GUI{
         -_statusUpdate() None
         -StringVar _point_status
         -StringVar _marker_status
         -StringVar _local_marker_status
     }
-    Tkinter_Frame--|>sessionManager_GUI
     class mainScene_GUI{
-        -referenceManager_GUI _ref_frame
-        -setSwitcher_GUI _point_frame
-        -sessionManager_GUI _bottom_frame
+
     }
-    Tkinter_Frame--|>mainScene_GUI
-    class anchors_GUI{
-        -_confirm() None
-        -_setAnchor() None
-    }
-    Tkinter_Frame--|>anchors_GUI
-    class connection_GUI{
-        -_connect() None
-        -_disconnect() None
-    }
-    Tkinter_Frame--|>connection_GUI
-    class sessionLoader_GUI{
-        -_selectSession() None
-        -_createSession() None
-    }
-    Tkinter_Frame--|>sessionLoader_GUI
+    
+```
+## `./tkinterGUIS/PointRecording`
+```mermaid
+classDiagram
     class pointDisplay_GUI{
         +displayPoints() None
+        -Canvas _canvas
+        -Label _sizeLabel
     }
-    Tkinter_Frame--|>pointDisplay_GUI
     class pointRecord_GUI{
         -_methodChange() None
+        -IntVar _regMethod
+        -SceneSwitcher _rec_scene_switcher
     }
-    Tkinter_Frame--|>pointRecord_GUI
+    class setLoc_GUI{
+        -_relMove(int x, int y) None
+        -_setLocationHandler(int x, int y) None
+        -_validator(str value_if_allowed) bool
+        -StringVar _stepValue
+    }
+    
+```
+## `./tkinterGUIS/PointRecording/recordingMethods`
+```mermaid
+classDiagram
+    class lineRecord_GUI{
+        -_counterUpdate() None
+        -StringVar _pointCounter
+        -int_ptCount
+    }
+    class manualRecord_GUI{
+        -_regPoint() None
+        -_unregPoint() None
+        -_submit() None
+    }
+    class rectangleRecord_GUI{
+        -_regPoint(int ind) None
+        -_rcounterUpdate() None
+        -_ccounterUpdate() None
+        -_recalculate() None
+        -_submit() None
+        -list[Coordinate|None] _points
+        -StringVar _rowCounter
+        -StringVar _colCounter
+        -int _rCount
+        -int _cCount
+    }
     
 ```
