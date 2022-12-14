@@ -54,6 +54,9 @@ classDiagram
         +bind(Callable[[],None] func) None
         +CustomEvent() None
     }
+```
+```mermaid
+classDiagram
     class Tkinter_Frame
 
     class referenceManager_GUI{
