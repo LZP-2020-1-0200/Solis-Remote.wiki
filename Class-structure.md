@@ -139,7 +139,7 @@ These are the main classes that are used throughout the project
 - Contains methods for vector math
 ## EventSocket
 - Used for communication through the local network
-- Acts as a server on port 56123
+- Acts as a server on port `56123`
 - Broadcasts messages to all connections, removes unresponsive connections
 - Does not receive data
 ## SessionData
