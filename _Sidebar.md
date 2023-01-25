@@ -14,6 +14,5 @@
 - [CustomEvent](./CustomEvent)
 - [Logger](./Logger)
 - [mover](./mover)
-- [SessionData](./SessionData)
 
 </details>
