@@ -1,40 +1,48 @@
-# GUI flowchart
-
-This is the flowchart of how the user navigates the GUI and how it is structured.
-
-- Dashed lines indicate that the user can transition from one scene to another
-- Solid lines indicate hierarchical relationships
-
+# GUI flow
+This flowchart is a roughly translates to how GUIs change, where to and from.
 ```mermaid
-    graph TD
-    subgraph M[main screen]
-        M.MAIN[mainScene.py]
-        M.MAIN-->M.SS[setSwitcher.py]
-        M.MAIN-->M.SM[sessionManager.py]
-        M.MAIN-->M.RM[referenceManager.py]
-    end
-    subgraph LCS[Load/Create a session]
-        LCS.SL[sessionLoader.py]
-    end
-    subgraph PREC[Point recording]
-        PREC.MAIN[pointRecord.py]
-        PREC.DISPLAY[pointDisplay.py]
-        PREC.SLOC[setLoc.py]
-        PREC.SWITCH{Recording method switcher}
-        PREC.LINE[lineRecord.py]
-        PREC.MANUAL[manualRecord.py]
-        PREC.RECT[rectangleRecord.py]
-        PREC.MAIN-->PREC.DISPLAY & PREC.SLOC & PREC.SWITCH
-        PREC.SWITCH-->PREC.LINE & PREC.MANUAL & PREC.RECT
-    end
-    subgraph ANCHORS[Anchor setting]
-        ANCHORS.AN[anchors.py]
-    end
+flowchart LR
+subgraph Tk
+conn(connection)
+sess_load(session_load)
 
-    GUI[GUI]
-    CONN[connection.py]
-    GUI-->MAINSWITCH{Main scene switcher} & CONN
-    MAINSWITCH-->LCS.SL & PREC.MAIN & M.MAIN & ANCHORS.AN
-    M.SS<-.->ANCHORS.AN & PREC.MAIN
-    LCS.SL-.->M.MAIN
+sess_load-->main_scene
+main_scene<-->point_recording & anchors
+end
+
+subgraph main_scene
+direction LR
+ref(reference_manager)
+exp(experiment_launcher)
+switch(set_switcher)
+end
+
+subgraph point_recording
+direction LR
+point_display(point_display)
+set_loc(set_loc)
+point_rec((point_recording))
+point_rec-->rect(rectangle_record)
+point_rec-->manual(manual_record)
+point_rec-->line(line_record)
+end
+
+subgraph anchors
+direction LR
+point_display_2(point_display)
+set_loc_2(set_loc)
+end
+
+Tk-.invoked.->med_sel["medium_select (TopLevel)"]
+
+subgraph to_nth["go_to_nth (TopLevel)"]
+point_display_3(point_display)
+end
+Tk-.invoked.->to_nth
+
+Tk-.invoked.->to_anchor["go_to_acnhor (TopLevel)"]
+
+
+
+
 ```
