@@ -11,7 +11,5 @@
 
 - [Coordinate](./Coordinate)
 - [SceneSwitcher](./SceneSwitcher)
-- [Logger](./Logger)
-- [mover](./mover)
 
 </details>
