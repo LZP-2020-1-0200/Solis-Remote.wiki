@@ -128,3 +128,20 @@ classDiagram-v2
     SessionData<|..SessionDataExperiment
     SessionData<|..SessionDataReference
 ```
+These are the main classes that are used throughout the project
+## Logger
+- Configures a Logger from the Python `logging` module
+- Used almost everywhere 
+- Writes to a timestamped file
+- Message changes depending on which module creates the instance
+## Coordinate
+- Used for coordinate storage and manipulation
+- Contains methods for vector math
+## EventSocket
+- Used for communication through the local network
+- Acts as a server
+- Broadcasts messages to all connections, removes unresponsive connections
+- Does not receive data
+## SessionData
+- Holds all data relating to the currently ongoing session
+- Synchronizes with a `session.json` file
