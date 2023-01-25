@@ -1,15 +1,13 @@
-# `./classes` folder
-Here you can find classes that are not related to handling the GUI
+# Classes
 ```mermaid
-classDiagram
+classDiagram-v2
     class SceneSwitcher{
         -Misc _parent
         -list[Frame] _scenes
         +addScene(Frame) int
-        +getFrame(int id) Frame
-        +switchTo(int id) None
+        +getFrame(int) Frame
+        +switchTo(int) None
     }
-    link SceneSwitcher "https://github.com/LZP-2020-1-0200/Solis-Remote/wiki/SceneSwitcher" "Link to file"
     class Coordinate{
         +float|int x
         +float|int y
@@ -44,10 +42,9 @@ classDiagram
         STAGE_UNRESPONSIVE
         SOLIS_UNRESPONSIVE
     }
-    MicroscopeStatus ..>mover: Used by
-    Coordinate..>mover: Used by
+    mover<|..MicroscopeStatus
+
     class Logger{
-        <<singleton>>
         -logging.Logger _logger 
         +get_logger() logging.Logger
     }
@@ -57,95 +54,77 @@ classDiagram
         +bind(Callable[[],None] func) None
         +CustomEvent() None
     }
-```
-# GUI classes (`./tkinterGUIS`)
-These classes all inherit from `tkinter.Frame` and mainly interact with the regular classes or with each other through `CustomEvent`s
-## `./tkinterGUIS`
-```mermaid
-classDiagram
-    class anchors_GUI{
-        -_confirm() None
-        -_setAnchor() None
-    }
-    class connection_GUI{
-        -_connect() None
-        -_disconnect() None
-    }
-    link connection_GUI "https://github.com/LZP-2020-1-0200/Solis-Remote/wiki/connection.py" "Link to file"
-    class sessionLoader_GUI{
-        -_selectSession() None
-        -_createSession() None
-    }
-    
-```
-## `./tkinterGUIS/mainMenu`
-```mermaid
-classDiagram
 
-    class referenceManager_GUI{
-        -_takeReference(int referenceType) None
+    class SockEventType{
+        <<enum>>
+        SET_DIR
+        CAPTURE
     }
-    class setSwitcher_GUI{
-        -_updateButtons() None
-        -_setPoints() None
-        -_setAnchors() None
+
+    class EventSocket{
+        <<Singleton>>
+        -__socket:socket
+        -__acceptor:Thread
+        -__accept_cons:bool
+        -__out_sockets:list[socket]
+        -__accept():None
+        -__instance:EventSocket
+        -__generated:bool
+        +broadcast(bytes msg):None
+        +send_event(SockEventType event)
     }
-    class sessionManager_GUI{
-        -_statusUpdate() None
-        -StringVar _point_status
-        -StringVar _marker_status
-        -StringVar _local_marker_status
-    }
-    class mainScene_GUI{
+    EventSocket<|..SockEventType
+
+    class SessionDataPoint{
+        +coordinate:Coordinate
+        +filename:str
+        +pack(): dict
+        +unpack(dict dictionary)$ SessionDataPoint
 
     }
-    
-```
-## `./tkinterGUIS/PointRecording`
-```mermaid
-classDiagram
-    class pointDisplay_GUI{
-        +displayPoints() None
-        -Canvas _canvas
-        -Label _sizeLabel
+    SessionDataPoint<|..Coordinate
+
+    class SessionDataExperiment{
+        +folder:str
+        +name:str
+        +timestamp:str
+        +white_index:int
+        +dark_index:int
+        +d4w_index:int
+        +img_dir:str
+        +pack(): dict
+        +unpack(dict dictionary)$ SessionDataExperiment
     }
-    class pointRecord_GUI{
-        -_methodChange() None
-        -IntVar _regMethod
-        -SceneSwitcher _rec_scene_switcher
+    class SessionDataReference{
+        +file:str
+        +type:str
+        +timestamp:str
+        +pack(): dict
+        +unpack(dict dictionary)$ SessionDataReference
     }
-    class setLoc_GUI{
-        -_relMove(int x, int y) None
-        -_setLocationHandler(int x, int y) None
-        -_validator(str value_if_allowed) bool
-        -StringVar _stepValue
+
+    class SessionData{
+        <<Singleton>>
+        +dir:str
+        +points_set:bool
+        +anchors_set:bool
+        +local_anchors_set:bool
+        +points:list[SessionDataPoints]
+        +experiments:list[SessionDataExperiment]
+        +references:list[SessionDataReference]
+        +anchors:list[Coordinate]
+        +local_points:list[SessionDataPoint]
+        +local_anchors:list[Coordinate]
+        +last_anchors:list[Coordinate]
+        +onstatuschange:CustomEvent
+        +onpointchange:CustomEvent
+        unpack(dict dictionary): bool
+        pack(): dict
+
     }
-    
-```
-## `./tkinterGUIS/PointRecording/recordingMethods`
-```mermaid
-classDiagram
-    class lineRecord_GUI{
-        -_counterUpdate() None
-        -StringVar _pointCounter
-        -int_ptCount
-    }
-    class manualRecord_GUI{
-        -_regPoint() None
-        -_unregPoint() None
-        -_submit() None
-    }
-    class rectangleRecord_GUI{
-        -_regPoint(int ind) None
-        -_rcounterUpdate() None
-        -_ccounterUpdate() None
-        -_recalculate() None
-        -_submit() None
-        -list[Coordinate|None] _points
-        -StringVar _rowCounter
-        -StringVar _colCounter
-        -int _rCount
-        -int _cCount
-    }
-    
+    SessionData<|..CustomEvent
+    SessionData<|..Coordinate
+    SessionData<|..SessionDataPoint
+    SessionData<|..SessionDataExperiment
+    SessionData<|..SessionDataReference
 ```
