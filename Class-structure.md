@@ -20,7 +20,7 @@ classDiagram-v2
         +toTuple(bool rounding) tuple[float|int,float|int]
         +fromDict(dict[str,float|int])$ Coordinate
     }
-    class mover{
+    class MicroscopeMover{
         <<singleton>>
         +connect(str com_port) bool
         -_ping_all() MicroscopeStatus
@@ -34,6 +34,7 @@ classDiagram-v2
         +take_capture(str filename) None
         +close_connection() None
         +send_custom_command(bytes cmd) bytes
+        +converse(Callable[[MicroscopeMover],Any|None]) bool
     }
     class MicroscopeStatus{
         <<enum>>
@@ -42,7 +43,7 @@ classDiagram-v2
         STAGE_UNRESPONSIVE
         SOLIS_UNRESPONSIVE
     }
-    mover<|..MicroscopeStatus
+    MicroscopeMover<|..MicroscopeStatus
 
     class Logger{
         -logging.Logger _logger 
